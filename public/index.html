@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <title>Watch Together</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="app" id="appRoot">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Watch Together home"><span class="brand-mark">▶</span><span>watch<span class="brand-light">together</span></span></a>
+      <div class="top-actions">
+        <span id="roomBadge" class="room-badge hidden"></span>
+        <button id="langBtn" class="icon-btn lang-btn" aria-label="Change language">عربي</button>
+        <button id="menuBtn" class="icon-btn menu-btn" aria-label="Open menu">☰</button>
+      </div>
+    </header>
+
+    <aside id="menuPanel" class="menu-panel hidden">
+      <button data-action="create" data-i18n="createRoom">Create room</button>
+      <button data-action="join" data-i18n="joinRoom">Join room</button>
+      <button data-action="movie" data-i18n="addMovie">Add movie link</button>
+      <button data-action="invite" data-i18n="invite">Invite friends</button>
+      <button id="menuVoice" data-action="voice" data-i18n="voice" aria-pressed="false">Voice chat: OFF</button>
+      <button data-action="chat" data-i18n="chat">Chat</button>
+      <button data-action="settings" data-i18n="settings">Settings</button>
+    </aside>
+
+    <section id="welcome" class="welcome">
+      <div class="welcome-copy">
+        <span class="eyebrow" data-i18n="eyebrow">YOUR PRIVATE CINEMA</span>
+        <h1 data-i18n="heroTitle">One screen.<br><em>All together.</em></h1>
+        <p data-i18n="heroText">Create a room, share a movie link, and enjoy the same moment from anywhere.</p>
+        <div class="welcome-actions">
+          <button id="createBtn" class="primary-btn" data-i18n="createRoom">Create room</button>
+          <button id="joinBtn" class="secondary-btn" data-i18n="joinRoom">Join room</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="cinema" class="cinema hidden">
+      <div class="cinema-toolbar" id="cinemaToolbar">
+        <div class="toolbar-title">
+          <span class="live-dot"></span>
+          <span data-i18n="nowPlaying">NOW PLAYING</span>
+          <strong id="movieTitle"></strong>
+        </div>
+        <div class="toolbar-actions">
+          <button id="toolbarInvite" class="toolbar-btn" data-i18n="invite">Invite</button>
+          <button id="toolbarChat" class="toolbar-btn" data-i18n="chat">Chat</button>
+          <button id="toolbarVoice" class="toolbar-btn" data-i18n="voice">Voice</button>
+        </div>
+      </div>
+
+      <div class="screen-wrap" id="screenWrap">
+        <div id="videoPlaceholder" class="video-placeholder">
+          <div class="placeholder-icon">▶</div>
+          <h2 data-i18n="readyTitle">Your room is ready.</h2>
+          <p data-i18n="readyText">Paste a direct video link below to start the screening.</p>
+        </div>
+        <video id="video" playsinline controls></video>
+        <div id="youtubePlayer" class="youtube-player hidden"></div>
+        <iframe id="websiteFrame" class="website-frame hidden" title="Movie website" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" referrerpolicy="no-referrer"></iframe>
+        <div class="screen-corner screen-corner-left" id="screenRoomLabel"></div>
+        <div class="screen-corner screen-corner-right" id="syncStatus" data-i18n="connected">CONNECTED</div>
+      </div>
+
+      <form id="movieUrlForm" class="movie-url-form">
+        <div class="url-input-wrap">
+          <span class="url-icon">↗</span>
+          <input id="movieUrlInput" type="url" data-i18n-placeholder="pasteLink" placeholder="Paste a movie video link…" autocomplete="url">
+        </div>
+        <input id="movieNameInput" class="movie-name-input" type="text" data-i18n-placeholder="movieNameOptional" placeholder="Movie title (optional)">
+        <button class="primary-btn" type="submit" data-i18n="loadMovie">Load movie</button>
+      </form>
+
+      <div class="room-footer" id="roomFooter">
+        <div class="people"><span class="people-icon">●</span><span id="peopleCount">1</span> <span data-i18n="watching">watching</span><span id="peopleNames"></span></div>
+        <div class="footer-note" data-i18n="everyoneControls">Everyone in this room can control playback.</div>
+      </div>
+    </section>
+
+    <aside id="chatPanel" class="side-panel hidden">
+      <div class="panel-head"><strong data-i18n="roomChat">Room chat</strong><button class="close-btn" data-close="chat">×</button></div>
+      <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+      <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="500" data-i18n-placeholder="typeMessage" placeholder="Type a message…"><button class="primary-btn" data-i18n="send">Send</button></form>
+    </aside>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card"><button id="modalClose" class="close-btn">×</button><h2 id="modalTitle"></h2><div id="modalBody"></div></div>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="remoteAudios" class="hidden"></div>
+  </main>
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" crossorigin="anonymous"></script>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
